@@ -1,0 +1,149 @@
+{
+  "brand": {
+    "name": "FoodLyft",
+    "theme": "light",
+    "vibe": "premium, startup, modern, fast, clean, minimal, trustworthy, editorial",
+    "target_audience": "Urban professionals, families, students seeking fast, reliable food delivery in Pakistan."
+  },
+  "typography": {
+    "fonts": [
+      {
+        "role": "heading",
+        "family": "'Cabinet Grotesk', sans-serif",
+        "fallback": "'Outfit', sans-serif",
+        "weights": [500, 700, 800, 900],
+        "usage": "H1, H2, H3, Marquee, key stats. Adds an editorial, premium startup feel."
+      },
+      {
+        "role": "body",
+        "family": "'Plus Jakarta Sans', sans-serif",
+        "weights": [400, 500, 600, 700],
+        "usage": "Paragraphs, buttons, small labels, UI text. Clean and highly legible."
+      }
+    ],
+    "scale": {
+      "h1": "text-5xl md:text-6xl+ tracking-tighter leading-none",
+      "h2": "text-4xl md:text-5xl tracking-tight leading-tight",
+      "h3": "text-2xl md:text-3xl tracking-tight",
+      "h4": "text-xl md:text-2xl font-semibold",
+      "body": "text-base md:text-lg leading-relaxed text-[#6B7280]",
+      "small": "text-sm tracking-wide uppercase font-semibold text-[#1557D6]"
+    }
+  },
+  "colors": {
+    "primary": {
+      "base": "#1557D6",
+      "light": "#4DA3FF",
+      "dark": "#0D3F9B",
+      "pale": "#DFF2FF"
+    },
+    "background": {
+      "default": "#FFFFFF",
+      "card": "#F8FAFC",
+      "floating": "rgba(255, 255, 255, 0.85)"
+    },
+    "text": {
+      "primary": "#111827",
+      "secondary": "#6B7280",
+      "inverse": "#FFFFFF",
+      "accent": "#1557D6"
+    },
+    "border": {
+      "default": "#E5E7EB",
+      "focus": "#4DA3FF"
+    },
+    "gradients": {
+      "button": "bg-gradient-to-r from-[#1557D6] to-[#4DA3FF]",
+      "text": "bg-clip-text text-transparent bg-gradient-to-r from-[#0D3F9B] to-[#1557D6]",
+      "background_soft": "bg-gradient-to-b from-[#F8FAFC] to-[#FFFFFF]",
+      "illustration": "bg-gradient-to-tr from-[#1557D6] via-[#4DA3FF] to-[#DFF2FF]"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing Philosophy. 2-3x more spacing than typical. Breathing room creates the premium feel.",
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "sections": "py-24 md:py-32",
+    "grid": {
+      "features": "grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8",
+      "how_it_works": "grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6",
+      "coverage": "grid-cols-1 md:grid-cols-3 gap-8"
+    },
+    "border_radius": {
+      "card": "rounded-3xl",
+      "button": "rounded-full",
+      "badge": "rounded-full",
+      "image": "rounded-[2rem]"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "soft": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+      "floating": "shadow-[0_20px_50px_rgb(21,87,214,0.1)]",
+      "button": "shadow-[0_8px_20px_rgb(21,87,214,0.25)]"
+    },
+    "glassmorphism": {
+      "navbar": "backdrop-blur-xl bg-white/70 border-b border-white/20 shadow-sm",
+      "card": "backdrop-blur-md bg-white/80 border border-white/40",
+      "floating_badge": "backdrop-blur-lg bg-white/90 border border-[#E5E7EB] shadow-lg"
+    },
+    "illustrations": {
+      "style": "SVG/CSS-based, geometric, abstract, editorial, flat-vector with soft gradient overlays. NO REAL PHOTOS.",
+      "hero_scooter": "Animated SVG scooter using Framer Motion path tracing. Floating geometric food shapes (burger, pizza slice, drink) constructed from simple SVG primitives.",
+      "cards": "Abstract iconography with a duo-tone blue palette (#1557D6 and #DFF2FF)."
+    }
+  },
+  "motion": {
+    "philosophy": "Purposeful, premium motion. Nothing flashes; everything glides.",
+    "libraries": ["framer-motion", "lenis"],
+    "signatures": {
+      "kinetic_text": "Line-by-line mask reveal for hero H1 (y: 100%, opacity: 0 to y: 0, opacity: 1, duration: 0.8, ease: [0.16, 1, 0.3, 1]).",
+      "scroll_reveal": "Slight upward translation with fade in (y: 40, opacity: 0 to y: 0, opacity: 1).",
+      "hover_card": "Lift up (-translate-y-2) with shadow expansion and 1px border illumination.",
+      "floating_elements": "Continuous smooth y-axis oscillation (yoyo effect) for hero illustration elements.",
+      "marquee": "Slow, constant x-axis translation loop, uninterrupted."
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "rounded-full bg-gradient-to-r from-[#1557D6] to-[#4DA3FF] text-white font-medium px-8 py-4 hover:shadow-[0_8px_20px_rgb(21,87,214,0.3)] transition-all duration-300 hover:scale-105",
+      "secondary": "rounded-full bg-[#F8FAFC] text-[#111827] font-medium px-8 py-4 border border-[#E5E7EB] hover:bg-white hover:shadow-sm transition-all duration-300 hover:scale-105"
+    },
+    "cards": {
+      "feature": "bg-white rounded-3xl p-8 border border-[#E5E7EB] shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:-translate-y-2 hover:shadow-[0_20px_50px_rgb(21,87,214,0.1)] hover:border-[#4DA3FF] transition-all duration-400 group",
+      "step": "relative flex flex-col items-start p-6 bg-[#F8FAFC] rounded-3xl border border-transparent hover:bg-white hover:border-[#E5E7EB] hover:shadow-sm transition-all",
+      "coverage": "relative overflow-hidden bg-white rounded-3xl p-8 border border-[#E5E7EB] flex flex-col items-center justify-center text-center group"
+    },
+    "badges": {
+      "coming_soon": "absolute top-4 right-4 bg-[#DFF2FF] text-[#0D3F9B] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider",
+      "rating": "flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full shadow-lg border border-[#E5E7EB]"
+    }
+  },
+  "sections_breakdown": {
+    "navbar": "Sticky top-0, z-50. Glassmorphism effect (bg-white/70 backdrop-blur-xl). Logo left, links center, 'Download App' primary button right. Mobile hamburger menu.",
+    "hero": "Min-h-screen flex items-center pt-24. Left side: Kinetic masked text reveal ('Food Delivered Fast To Your Door'), subtitle, primary & secondary CTA. Right side: SVG illustration of a modern scooter. Floating, oscillating rating cards and food geometry.",
+    "features": "6-card grid. Minimalist SVG duotone icons. Focus on whitespace. 'Fast Delivery', 'Live Tracking', 'Best Restaurants', 'Easy Payments', '24/7 Support', 'Exclusive Deals'.",
+    "how_it_works": "Manifesto style. 4 horizontal steps connected by a subtle dotted SVG line timeline. Large translucent numbers (01, 02, 03, 04) behind the text.",
+    "marquee": "Full width, bg-[#1557D6] text-white py-4. Text: 'FAST DELIVERY • CRAVING SATISFIED • TOP RESTAURANTS • NO HIDDEN FEES • 24/7 SUPPORT • ' rotating endlessly.",
+    "coverage": "Grid of 3 cities (Samundri, Faisalabad, Lahore). Minimal typography. Lahore and Faisalabad have 'Coming Soon' badges.",
+    "app_download": "Split layout. Left: Mockup of phone (CSS drawn or minimal SVG). Right: Typography and App Store / Play Store SVG buttons.",
+    "testimonials": "Slider (use Framer Motion drag or standard CSS snap). Large stylized quotation marks. Soft card backgrounds.",
+    "faq": "Minimal accordion. Line separators. Expanding height animation.",
+    "footer": "Generous padding (py-32). Top area with massive logo wordmark. Grid for links. Bottom copyright row."
+  },
+  "accessibility": {
+    "contrast": "Ensure primary blue text (#1557D6) on white passes WCAG AA. Use #0D3F9B for smaller text if needed.",
+    "focus": "All interactive elements must have a visible focus ring (focus:ring-2 focus:ring-[#4DA3FF] focus:outline-none).",
+    "motion": "Respect prefers-reduced-motion media query by disabling framer-motion animations or setting durations to 0."
+  },
+  "instructions_to_main_agent": [
+    "Install dependencies: 'yarn add framer-motion @studio-freight/react-lenis lucide-react'",
+    "CRITICAL: Do not use real photos. Synthesize all visuals using Lucide icons, raw SVGs, and CSS shapes/gradients.",
+    "Ensure all interactive elements have data-testid attributes (e.g., data-testid='hero-cta-btn').",
+    "Implement Lenis smooth scroll globally in the top-level layout/App component.",
+    "Use Framer Motion for scroll reveals (e.g., <motion.div whileInView={{ opacity: 1, y: 0 }} initial={{ opacity: 0, y: 40 }} viewport={{ once: true }}>).",
+    "Never use generic centered layouts. Use generous padding (e.g., p-8, p-12) for cards to establish a premium feel.",
+    "Do not use fully transparent headers; implement the specified glassmorphism classes to ensure readability over scrolling content.",
+    "For the hero illustration, create an abstract composition using framer-motion to animate SVG paths and float basic geometric elements that represent food delivery."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": "Avoid 'AI slop' aesthetics (boring centered layouts, uniform styling). Create depth with layered z-indexes and soft shadows. Apply micro-interactions on every hoverable element. Use fluid typography scales and expansive negative space. Ensure the final build looks like an Awwwards nominee."
+}
