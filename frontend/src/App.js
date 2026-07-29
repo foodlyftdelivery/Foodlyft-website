@@ -1,54 +1,85 @@
-import { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import Lenis from "lenis";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+import { Loader } from "./components/Loader";
+import { AnnouncementBar } from "./components/AnnouncementBar";
+import { Navbar } from "./components/Navbar";
+import { Hero } from "./components/Hero";
+import { Features } from "./components/Features";
+import { HowItWorks } from "./components/HowItWorks";
+import { Marquee } from "./components/Marquee";
+import { Countdown } from "./components/Countdown";
+import { Restaurants } from "./components/Restaurants";
+import { Riders } from "./components/Riders";
+import { DownloadApp } from "./components/DownloadApp";
+import { FAQ } from "./components/FAQ";
+import { CTA } from "./components/CTA";
+import { Footer } from "./components/Footer";
+import { ScrollToTop } from "./components/ScrollToTop";
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+function App() {
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    helloWorldApi();
+    // Lenis smooth scrolling
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      lerp: 0.09,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    const id = requestAnimationFrame(raf);
+
+    // Anchor click smooth scroll integration
+    const handleAnchor = (e) => {
+      const t = e.target.closest("a[href^='#']");
+      if (!t) return;
+      const href = t.getAttribute("href");
+      if (!href || href === "#") return;
+      const el = document.querySelector(href);
+      if (el) {
+        e.preventDefault();
+        lenis.scrollTo(el, { offset: -80, duration: 1.2 });
+      }
+    };
+    document.addEventListener("click", handleAnchor);
+
+    // Loader
+    const to = setTimeout(() => setLoaded(true), 1600);
+
+    return () => {
+      cancelAnimationFrame(id);
+      document.removeEventListener("click", handleAnchor);
+      clearTimeout(to);
+      lenis.destroy();
+    };
   }, []);
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+    <div className="App bg-white text-[#111827] font-body overflow-x-hidden" data-testid="app-root">
+      <Loader done={loaded} />
+      <AnnouncementBar />
+      <Navbar />
+      <main>
+        <Hero />
+        <Features />
+        <HowItWorks />
+        <Marquee />
+        <Countdown />
+        <Restaurants />
+        <Riders />
+        <DownloadApp />
+        <FAQ />
+        <CTA />
+      </main>
+      <Footer />
+      <ScrollToTop />
     </div>
   );
 }
